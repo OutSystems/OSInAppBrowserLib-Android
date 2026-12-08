@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixes
+
+- Use a library-scoped `FileProvider` authority (`${applicationId}.osinappbrowser.fileprovider`) and XML resource (`osinappbrowser_file_paths`), so it no longer collides with the host app's standard `${applicationId}.fileprovider` / `@xml/file_paths`. The collision left the library's provider with no authority, crashing with `Provider must have a non-empty authority` ([#71](https://github.com/OutSystems/OSInAppBrowserLib-Android/issues/71), [ionic-team/capacitor-os-inappbrowser#124](https://github.com/ionic-team/capacitor-os-inappbrowser/issues/124)).
+
 ## [2.1.1]
 
 ### Chores
