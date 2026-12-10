@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Stop declaring `ACCESS_COARSE_LOCATION` and `ACCESS_FINE_LOCATION` in the library manifest, and only request the location permissions that the host app declared ([RMET-5643](https://outsystemsrd.atlassian.net/browse/RMET-5643)).
 
+## [2.1.2]
+
+### Fixes
+
+- Use a library-scoped `FileProvider` authority (`${applicationId}.osinappbrowser.fileprovider`) and XML resource (`osinappbrowser_file_paths`), so it no longer collides with the host app's standard `${applicationId}.fileprovider` / `@xml/file_paths`. The collision left the library's provider with no authority, crashing with `Provider must have a non-empty authority` ([#71](https://github.com/OutSystems/OSInAppBrowserLib-Android/issues/71), [ionic-team/capacitor-os-inappbrowser#124](https://github.com/ionic-team/capacitor-os-inappbrowser/issues/124)).
+
+## [2.1.1]
+
 ### Chores
 
 - Update dependencies and build tooling (AGP 8.13.0, androidx libraries, coroutines 1.9.0, gson, test libraries).

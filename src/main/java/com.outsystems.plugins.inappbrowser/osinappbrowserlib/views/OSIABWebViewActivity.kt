@@ -138,6 +138,9 @@ open class OSIABWebViewActivity : AppCompatActivity() {
     private var originalUrl: String? = null
 
     companion object {
+        // Library-scoped authority suffix, so it never collides with the host app's (or another plugin's)
+        // "${applicationId}.fileprovider". Must match the provider authority declared in AndroidManifest.xml.
+        private const val FILE_PROVIDER_AUTHORITY_SUFFIX = "osinappbrowser.fileprovider"
         const val WEB_VIEW_URL_EXTRA = "WEB_VIEW_URL_EXTRA"
         const val WEB_VIEW_OPTIONS_EXTRA = "WEB_VIEW_OPTIONS_EXTRA"
         const val CUSTOM_HEADERS_EXTRA = "CUSTOM_HEADERS_EXTRA"
@@ -796,7 +799,7 @@ open class OSIABWebViewActivity : AppCompatActivity() {
                     currentPhotoFile = createTempFile(this@OSIABWebViewActivity, "IMG_", ".jpg").also { file ->
                         currentPhotoUri = FileProvider.getUriForFile(
                             this@OSIABWebViewActivity,
-                            "${this@OSIABWebViewActivity.packageName}.fileprovider",
+                            "${this@OSIABWebViewActivity.packageName}.$FILE_PROVIDER_AUTHORITY_SUFFIX",
                             file
                         )
                     }
@@ -811,7 +814,7 @@ open class OSIABWebViewActivity : AppCompatActivity() {
                         currentVideoFile = file
                         currentVideoUri = FileProvider.getUriForFile(
                             this@OSIABWebViewActivity,
-                            "${this@OSIABWebViewActivity.packageName}.fileprovider",
+                            "${this@OSIABWebViewActivity.packageName}.$FILE_PROVIDER_AUTHORITY_SUFFIX",
                             file
                         )
                     }
