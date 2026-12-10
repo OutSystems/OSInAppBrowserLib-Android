@@ -41,12 +41,12 @@
         <!-- Used for when taking photos/videos when uploading files through WebChromeClient.onShowFileChooser -->
         <provider
             android:name="com.outsystems.plugins.inappbrowser.osinappbrowserlib.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
+            android:authorities="${applicationId}.osinappbrowser.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
+                android:resource="@xml/osinappbrowser_file_paths" />
         </provider>
 
         <service
