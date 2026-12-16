@@ -2,6 +2,11 @@
 
 The `OSInAppBrowserLib-Android` is a library built using `Kotlin` that provides a web browser view to load a web page within a Mobile Application. It behaves as a standard web browser and is useful to load untrusted content without risking your application's security.
 
+**Active branches:**
+
+- `main` for the current active major version. PRs should go here.
+- `2.x` for the version 2 of the native library, consumed by [Capacitor 8 line](https://github.com/ionic-team/capacitor-os-inappbrowser/tree/4.x). Bugfixes from `main` should be backported / cherry-picked here. New features may be backported, in a case-by-case basis.
+
 The `OSIABEngine` structure provides the main features of the Library, which are 3 different ways to open a URL:
 - using an External Browser;
 - using a System Browser;
